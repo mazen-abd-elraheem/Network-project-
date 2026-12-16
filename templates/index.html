@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield Defensive Security Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="mobile-topbar" aria-label="Mobile Navigation Bar">
+    <div class="mobile-brand">
+      <button type="button" class="icon-btn-navy" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <div class="brand-badge brand-badge-sm" aria-hidden="true">
+        <svg class="ui-icon" viewBox="0 0 24 24">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+      </div>
+      <span class="mobile-brand-name" data-i18n="brandTitle">CyberShield</span>
+    </div>
+    <div class="lang-toggle lang-toggle-compact" role="group" aria-label="Language Selector">
+      <button type="button" class="lang-btn active" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ar">AR</button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop hidden" id="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="layout-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <button type="button" class="icon-btn-navy mobile-close-btn" id="mobile-close-btn" aria-label="Close navigation menu">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navScanners">SCANNERS</div>
+        <nav class="sidebar-nav" role="tablist" aria-label="Scanner Modes">
+          <button type="button" class="nav-btn active" data-tab="url" role="tab" aria-selected="true">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </span>
+            <span class="nav-label" data-i18n="tabUrl">URL &amp; Phishing</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-tab="payload" role="tab" aria-selected="false">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+            </span>
+            <span class="nav-label" data-i18n="tabPayload">Payload &amp; Injection</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-tab="email" role="tab" aria-selected="false">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </span>
+            <span class="nav-label" data-i18n="tabEmail">Email Inspector</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-tab="file" role="tab" aria-selected="false">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <circle cx="11.5" cy="14.5" r="2.5"/>
+                <path d="M13.3 16.3 15 18"/>
+              </svg>
+            </span>
+            <span class="nav-label" data-i18n="tabFile">File &amp; Image Scan</span>
+          </button>
+
+          <button type="button" class="nav-btn" data-tab="batch" role="tab" aria-selected="false">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+            </span>
+            <span class="nav-label" data-i18n="tabBatch">Batch URL Scan</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="sidebar-heading" data-i18n="navWorkspace">WORKSPACE</div>
+        <nav class="sidebar-nav">
+          <button type="button" class="nav-btn" data-tab="history" role="tab" aria-selected="false">
+            <span class="nav-icon" aria-hidden="true">
+              <svg class="ui-icon" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </span>
+            <span class="nav-label" data-i18n="tabHistory">Scan History</span>
+            <span class="nav-count" id="history-count-badge">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="lang-switch-box">
+          <span class="lang-label-wrap">
+            <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <span class="lang-label" data-i18n="languageLabel">Language</span>
+          </span>
+          <div class="lang-toggle" role="group" aria-label="Language Selector">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="ar">AR</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <main class="main-content">
+        <div id="scanner-workspace">
+          <section class="panel scanner-panel">
+            <div class="section-header">
+              <div class="section-header-main">
+                <div class="section-icon-badge" id="active-scanner-icon" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                </div>
+                <div>
+                  <h1 class="section-title" id="active-scanner-title">URL &amp; Phishing Analyzer</h1>
+                  <p class="section-desc" id="active-scanner-desc">
+                    Detect phishing lookalikes, IDN homograph spoofing, open redirects, and embedded attack patterns without opening the URL.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="presets-bar" id="presets-bar">
+              <div class="presets-header">
+                <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 3h6"/>
+                  <path d="M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 19.5h9.6a2 2 0 0 0 1.7-3L14 9V3"/>
+                </svg>
+                <strong data-i18n="presetsHeading">Safe Test Samples (Click to run immediately):</strong>
+              </div>
+              <div class="presets-list" id="presets-list"></div>
+            </div>
+
+            <div class="tab-panels">
+              <form class="scan-form active" id="form-url" data-mode="url">
+                <label for="input-url" data-i18n="labelUrl">Target URL (never fetched or opened):</label>
+                <div class="input-with-icon">
+                  <span class="input-leading-icon" aria-hidden="true">
+                    <svg class="ui-icon ui-icon-sm" viewBox="0 0 24 24">
+                      <circle cx="12" cy="12" r="10"/>
+                      <line x1="2" y1="12" x2="22" y2="12"/>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                  </span>
+                  <input
+                    id="input-url"
+                    type="text"
+                    dir="ltr"
+                    placeholder="https://example.com/login?next=..."
+                    autocomplete="off"
+                    required
+                  >
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-scan-submit>
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <circle cx="11" cy="11" r="8"/>
+                      <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <span data-i18n="btnScanUrl">Run URL Security Scan</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-url">
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                      <path d="M3 3v5h5"/>
+                    </svg>
+                    <span data-i18n="btnClear">Clear</span>
+                  </button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-payload" data-mode="payload">
+                <label for="input-payload" data-i18n="labelPayload">Payload or Query Input (SQLi, XSS, Path Traversal, Command Injection, SSRF):</label>
+                <textarea
+                  id="input-payload"
+                  rows="4"
+                  dir="ltr"
+                  placeholder="Example: ' UNION SELECT username,password FROM users--"
+                  required
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-scan-submit>
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5"/>
+                      <line x1="12" y1="19" x2="20" y2="19"/>
+                    </svg>
+                    <span data-i18n="btnScanPayload">Analyze Payload</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-payload">
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                      <path d="M3 3v5h5"/>
+                    </svg>
+                    <span data-i18n="btnClear">Clear</span>
+                  </button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-email" data-mode="email">
+                <label for="input-email" data-i18n="labelEmail">Email Headers &amp; Body (From / Reply-To / Authentication-Results):</label>
+                <textarea
+                  id="input-email"
+                  rows="6"
+                  dir="ltr"
+                  placeholder='From: "Support" &lt;alert@example.net&gt;&#10;Authentication-Results: mx; spf=fail; dmarc=fail'
+                  required
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-scan-submit>
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="2" y="4" width="20" height="16" rx="2"/>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    </svg>
+                    <span data-i18n="btnScanEmail">Inspect Email &amp; Links</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-email">
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                      <path d="M3 3v5h5"/>
+                    </svg>
+                    <span data-i18n="btnClear">Clear</span>
+                  </button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-file" data-mode="file">
+                <label for="input-file" data-i18n="labelFile">Upload a File or Image (max 10 MB, analyzed safely in memory):</label>
+                <div class="drop-zone" id="file-drop-zone" tabindex="0" role="button" aria-label="Drop or select file">
+                  <input id="input-file" type="file" class="file-input-hidden">
+                  <div class="drop-zone-icon" aria-hidden="true">
+                    <svg class="ui-icon ui-icon-xl" viewBox="0 0 24 24">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="17 8 12 3 7 8"/>
+                      <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                  </div>
+                  <div class="drop-zone-title" data-i18n="dropTitle">Drag &amp; drop a file or image here, or click to browse</div>
+                  <div class="drop-zone-sub" data-i18n="dropSub">
+                    Supports PNG, JPG, GIF, WEBP, SVG, PDF, DOCX, ZIP, scripts, and binaries up to 10 MB.
+                  </div>
+                </div>
+
+                <div id="selected-file-card" class="selected-file-card hidden">
+                  <div class="selected-file-fallback" id="selected-file-fallback" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24">
+                      <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                  </div>
+                  <img id="safe-image-preview" class="safe-image-thumb hidden" alt="Safe raster preview">
+                  <div class="selected-file-meta">
+                    <strong id="selected-file-name" dir="ltr"></strong>
+                    <span id="selected-file-info" class="muted"></span>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" id="btn-scan-file" data-scan-submit>
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <circle cx="12" cy="11" r="2.5"/>
+                    </svg>
+                    <span data-i18n="btnScanFile">Inspect File Security</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="clear-file-btn">
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                      <path d="M3 3v5h5"/>
+                    </svg>
+                    <span data-i18n="btnClear">Clear</span>
+                  </button>
+                </div>
+              </form>
+
+              <form class="scan-form" id="form-batch" data-mode="batch">
+                <label for="input-batch" data-i18n="labelBatch">URL List (one URL per line, max 50 URLs):</label>
+                <textarea
+                  id="input-batch"
+                  rows="5"
+                  dir="ltr"
+                  placeholder="https://github.com/advisories&#10;http://paypa1-verify.example/login&#10;https://shop.example/item?id=1' OR '1'='1"
+                  required
+                ></textarea>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary" data-scan-submit>
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                      <polyline points="2 17 12 22 22 17"/>
+                      <polyline points="2 12 12 17 22 12"/>
+                    </svg>
+                    <span data-i18n="btnScanBatch">Scan URL Batch</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="fill-batch-sample">
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <line x1="8" y1="6" x2="21" y2="6"/>
+                      <line x1="8" y1="12" x2="21" y2="12"/>
+                      <line x1="8" y1="18" x2="21" y2="18"/>
+                      <line x1="3" y1="6" x2="3.01" y2="6"/>
+                      <line x1="3" y1="12" x2="3.01" y2="12"/>
+                      <line x1="3" y1="18" x2="3.01" y2="18"/>
+                    </svg>
+                    <span data-i18n="btnFillBatch">Load Sample URLs</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost clear-btn" data-target="input-batch">
+                    <svg class="ui-icon ui-icon-sm btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                      <path d="M3 3v5h5"/>
+                    </svg>
+                    <span data-i18n="btnClear">Clear</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div id="error-banner" class="alert-error hidden" role="alert">
+              <svg class="ui-icon ui-icon-sm alert-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span id="error-banner-text"></span>
+            </div>
+          </section>
+
+          <section class="panel report-panel" id="report-panel">
+            <div class="section-header">
+              <div class="section-header-main">
+                <div class="section-icon-badge section-icon-badge-navy" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12h6"/>
+                    <path d="M12 9v6"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 class="section-title" data-i18n="reportSectionTitle">Analysis Results &amp; Recommendations</h2>
+                </div>
+              </div>
+            </div>
+
+            <div id="report-empty" class="empty-state">
+              <div class="empty-illustration" aria-hidden="true">
+                <svg class="ui-icon ui-icon-2xl" viewBox="0 0 24 24">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="m9 12 2 2 4-4"/>
+                </svg>
+              </div>
+              <h3 data-i18n="emptyTitle">Ready for Inspection</h3>
+              <p data-i18n="emptyDesc">Choose a scanner from the sidebar or click any safe test sample above to view the full security report here.</p>
+              <div class="empty-capabilities">
+                <span class="empty-cap-pill">
+                  <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span data-i18n="capPhishing">Phishing &amp; Redirects</span>
+                </span>
+                <span class="empty-cap-pill">
+                  <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  <span data-i18n="capFiles">Magic Bytes &amp; Polyglots</span>
+                </span>
+                <span class="empty-cap-pill">
+                  <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <span data-i18n="capPayloads">SQLi / XSS / SSRF</span>
+                </span>
+              </div>
+            </div>
+
+            <div id="report-skeleton" class="report-skeleton hidden" aria-hidden="true">
+              <div class="skeleton-row skeleton-header">
+                <div class="skeleton-block skeleton-pill"></div>
+                <div class="skeleton-block skeleton-title"></div>
+                <div class="skeleton-block skeleton-bar"></div>
+              </div>
+              <div class="skeleton-score-card">
+                <div class="skeleton-block skeleton-score-num"></div>
+                <div class="skeleton-block skeleton-progress"></div>
+                <div class="skeleton-block skeleton-line"></div>
+              </div>
+              <div class="skeleton-meta-grid">
+                <div class="skeleton-block skeleton-chip"></div>
+                <div class="skeleton-block skeleton-chip"></div>
+                <div class="skeleton-block skeleton-chip"></div>
+                <div class="skeleton-block skeleton-chip"></div>
+              </div>
+              <div class="skeleton-findings">
+                <div class="skeleton-block skeleton-finding-card"></div>
+                <div class="skeleton-block skeleton-finding-card"></div>
+              </div>
+            </div>
+
+            <div id="batch-summary" class="batch-summary hidden"></div>
+
+            <div id="report-content" class="hidden">
+              <div class="report-header">
+                <div class="report-header-info">
+                  <div class="report-tags-row">
+                    <span class="scan-id-tag" id="report-scan-id"></span>
+                    <span class="scan-time-tag" id="report-timestamp"></span>
+                  </div>
+                  <h3 id="report-title" data-i18n="reportSubheading">Detailed Scan Breakdown</h3>
+                  <div class="target-preview-wrap">
+                    <div class="target-preview" dir="ltr" id="report-target"></div>
+                    <button type="button" class="copy-icon-btn" id="copy-target-btn" aria-label="Copy inspected target" title="Copy">
+                      <svg class="ui-icon ui-icon-xs" viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="export-actions">
+                  <button type="button" class="btn btn-secondary" data-export="html">
+                    <svg class="ui-icon ui-icon-xs btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="16 18 22 12 16 6"/>
+                      <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                    <span data-i18n="btnExportHtml">Export HTML</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-export="markdown">
+                    <svg class="ui-icon ui-icon-xs btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <line x1="8" y1="13" x2="16" y2="13"/>
+                      <line x1="8" y1="17" x2="13" y2="17"/>
+                    </svg>
+                    <span data-i18n="btnExportMd">Export Markdown</span>
+                  </button>
+                  <button type="button" class="btn btn-secondary" data-export="json">
+                    <svg class="ui-icon ui-icon-xs btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/>
+                      <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/>
+                    </svg>
+                    <span data-i18n="btnExportJson">Export JSON</span>
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="print-report-btn">
+                    <svg class="ui-icon ui-icon-xs btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <polyline points="6 9 6 2 18 2 18 9"/>
+                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                      <rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                    <span data-i18n="btnPrint">Print</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="score-banner" id="score-banner">
+                <div class="score-top">
+                  <div class="score-metric">
+                    <div class="score-gauge" aria-hidden="true">
+                      <svg viewBox="0 0 56 56">
+                        <circle class="gauge-track" cx="28" cy="28" r="23"/>
+                        <circle class="gauge-fill" id="score-ring-progress" cx="28" cy="28" r="23"/>
+                      </svg>
+                    </div>
+                    <div class="score-values">
+                      <div class="score-number-row">
+                        <span class="score-number" id="report-score">0</span>
+                        <span class="score-max">/ 100</span>
+                      </div>
+                      <span class="severity-badge" id="report-level-badge">Safe</span>
+                    </div>
+                  </div>
+                  <div class="findings-count" id="report-findings-count">0 findings</div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="report-progress-fill"></div>
+                </div>
+                <p class="report-summary" id="report-summary"></p>
+              </div>
+
+              <div class="metadata-grid" id="report-metadata"></div>
+
+              <h3 class="section-heading" data-i18n="findingsHeading">Detected Findings &amp; Remediation</h3>
+              <div id="findings-list" class="findings-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <section class="panel history-panel hidden" id="history-workspace">
+          <div class="section-header history-header">
+            <div class="section-header-main">
+              <div class="section-icon-badge section-icon-badge-navy" aria-hidden="true">
+                <svg class="ui-icon" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polyline points="12 6 12 12 16 14"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="section-title" data-i18n="historyTitle">Recent Scan History</h2>
+                <p class="section-desc" data-i18n="historyDesc">Review any scan executed in this session or reopen its detailed report.</p>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="clear-history-btn">
+              <svg class="ui-icon ui-icon-xs btn-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+              <span data-i18n="btnClearHistory">Clear History</span>
+            </button>
+          </div>
+          <div id="history-list" class="history-list">
+            <p class="muted" data-i18n="historyEmpty">No scans recorded in this session yet.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    window.INITIAL_PRESETS = {{ presets | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
